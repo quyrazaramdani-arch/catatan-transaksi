@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catatan Transaksi</title>
+
+  <!-- Catatan: semua tampilan (warna, jarak, huruf) ada di file style.css -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="app">
+
+    <!-- ================= JUDUL APLIKASI ================= -->
+    <header class="header">
+      <h1>💰 Catatan Transaksi</h1>
+      <p class="subtitle">Pencatat transaksi keuangan pribadi — datamu tersimpan di perangkatmu sendiri.</p>
+    </header>
+
+    <!-- ================= RINGKASAN (TOTAL) ================= -->
+    <!-- Tiga kartu ini diisi otomatis oleh script.js -->
+    <section class="summary">
+      <div class="card card-pemasukan">
+        <span class="card-label">Pemasukan</span>
+        <span class="card-value" id="total-pemasukan">Rp0</span>
+      </div>
+      <div class="card card-pengeluaran">
+        <span class="card-label">Pengeluaran</span>
+        <span class="card-value" id="total-pengeluaran">Rp0</span>
+      </div>
+      <div class="card card-saldo">
+        <span class="card-label">Saldo</span>
+        <span class="card-value" id="saldo">Rp0</span>
+      </div>
+    </section>
+
+    <!-- ================= FORM TAMBAH TRANSAKSI ================= -->
+    <section class="form-section">
+      <h2>Tambah Transaksi</h2>
+
+      <form id="form-transaksi">
+        <!-- Pilih jenis: pemasukan / pengeluaran -->
+        <div class="form-row">
+          <label for="jenis">Jenis</label>
+          <select id="jenis" required>
+            <option value="pengeluaran">Pengeluaran</option>
+            <option value="pemasukan">Pemasukan</option>
+          </select>
+        </div>
+
+        <!-- Nominal dalam rupiah -->
+        <div class="form-row">
+          <label for="nominal">Nominal (Rp)</label>
+          <input type="number" id="nominal" min="1" step="1" placeholder="contoh: 50000" required>
+        </div>
+
+        <!-- Kategori bebas diisi sendiri -->
+        <div class="form-row">
+          <label for="kategori">Kategori</label>
+          <input type="text" id="kategori" list="daftar-kategori" placeholder="contoh: Makanan, Gaji, Transport" required>
+          <datalist id="daftar-kategori">
+            <!-- Saran kategori; bisa tetap diketik bebas -->
+            <option value="Makanan"></option>
+            <option value="Transport"></option>
+            <option value="Belanja"></option>
+            <option value="Hiburan"></option>
+            <option value="Gaji"></option>
+            <option value="Bonus"></option>
+            <option value="Lainnya"></option>
+          </datalist>
+        </div>
+
+        <!-- Tanggal transaksi; default diisi hari ini oleh script.js -->
+        <div class="form-row">
+          <label for="tanggal">Tanggal</label>
+          <input type="date" id="tanggal" required>
+        </div>
+
+        <!-- Catatan boleh dikosongkan -->
+        <div class="form-row">
+          <label for="catatan">Catatan (opsional)</label>
+          <input type="text" id="catatan" placeholder="contoh: makan siang warteg">
+        </div>
+
+        <button type="submit" class="btn-tambah">+ Simpan Transaksi</button>
+      </form>
+    </section>
+
+    <!-- ================= DAFTAR TRANSAKSI ================= -->
+    <section class="daftar-section">
+      <h2>Riwayat Transaksi</h2>
+
+      <!-- Filter sederhana agar mudah mencari -->
+      <div class="filter-row">
+        <input type="text" id="filter-kategori" placeholder="Cari kategori...">
+        <select id="filter-jenis">
+          <option value="semua">Semua jenis</option>
+          <option value="pemasukan">Hanya pemasukan</option>
+          <option value="pengeluaran">Hanya pengeluaran</option>
+        </select>
+      </div>
+
+      <!-- Tabel transaksi diisi otomatis oleh script.js -->
+      <div id="daftar-transaksi"></div>
+
+      <!-- Tombol hapus semua data (muncul konfirmasi dulu) -->
+      <button id="btn-hapus-semua" class="btn-hapus-semua">🗑️ Hapus Semua Data</button>
+    </section>
+
+    <!-- Catatan penyimpanan data -->
+    <footer class="footer">
+      <p>Data disimpan secara lokal di browser (localStorage). Hapus data browser = data ikut terhapus.</p>
+    </footer>
+
+  </main>
+
+  <!-- Semua logika aplikasi ada di file script.js -->
+  <script src="script.js"></script>
+</body>
+</html>
