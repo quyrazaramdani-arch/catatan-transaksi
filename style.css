@@ -1,0 +1,224 @@
+/* ============================================================
+   STYLE.CSS — Tampilan aplikasi Catatan Transaksi
+   Semua gaya visual ada di sini, biar HTML-nya tetap rapi.
+   ============================================================ */
+
+/* ---- Variabel warna: ubah tema aplikasi cukup di sini ---- */
+:root {
+  --warna-utama:   #4f46e5;  /* ungu kebiruan (tombol, judul)   */
+  --hijau:         #16a34a;  /* pemasukan                        */
+  --merah:         #dc2626;  /* pengeluaran                      */
+  --latar:         #f4f5fb;  /* warna latar halaman              */
+  --putih:         #ffffff;
+  --teks:          #1e293b;  /* warna teks utama                 */
+  --teks-redup:    #64748b;  /* teks sekunder                    */
+  --garis:         #e2e8f0;  /* warna pembatas                   */
+}
+
+/* ---- Dasar halaman ---- */
+* {
+  box-sizing: border-box;   /* biar padding tidak merusak lebar */
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--latar);
+  color: var(--teks);
+  line-height: 1.5;
+  padding: 24px 16px;
+}
+
+/* ---- Wadah utama aplikasi ---- */
+.app {
+  max-width: 640px;       /* lebar maksimal supaya nyaman dibaca */
+  margin: 0 auto;         /* posisi di tengah layar             */
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ---- Judul ---- */
+.header h1 {
+  font-size: 1.6rem;
+  color: var(--warna-utama);
+}
+
+.subtitle {
+  color: var(--teks-redup);
+  font-size: 0.9rem;
+  margin-top: 4px;
+}
+
+/* ---- Kartu ringkasan (pemasukan / pengeluaran / saldo) ---- */
+.summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);  /* 3 kartu sejajar */
+  gap: 12px;
+}
+
+.card {
+  background: var(--putih);
+  border-radius: 12px;
+  padding: 14px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);  /* bayangan tipis */
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.card-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--teks-redup);
+}
+
+.card-value {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+/* Warna angka sesuai jenisnya */
+.card-pemasukan  .card-value { color: var(--hijau); }
+.card-pengeluaran .card-value { color: var(--merah); }
+
+/* ---- Judul tiap bagian ---- */
+h2 {
+  font-size: 1.05rem;
+  margin-bottom: 12px;
+}
+
+/* ---- Kartu bagian (form & daftar) ---- */
+.form-section,
+.daftar-section {
+  background: var(--putih);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* ---- Baris form ---- */
+.form-row {
+  margin-bottom: 12px;
+}
+
+.form-row label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.form-row input,
+.form-row select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--garis);
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+/* Saat pengguna mengklik kolom isian, garis jadi ungu */
+.form-row input:focus,
+.form-row select:focus {
+  outline: none;
+  border-color: var(--warna-utama);
+}
+
+/* ---- Tombol ---- */
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 10px 14px;
+  transition: opacity 0.15s;
+}
+
+button:hover { opacity: 0.9; }
+
+.btn-tambah {
+  width: 100%;
+  background: var(--warna-utama);
+  color: var(--putih);
+  padding: 12px;
+}
+
+.btn-hapus-semua {
+  width: 100%;
+  margin-top: 12px;
+  background: transparent;
+  color: var(--merah);
+  border: 1px solid var(--merah);
+}
+
+/* ---- Baris filter daftar ---- */
+.filter-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.filter-row input,
+.filter-row select {
+  padding: 8px 10px;
+  border: 1px solid var(--garis);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  flex: 1;
+}
+
+/* ---- Tabel transaksi ---- */
+table {
+  width: 100%;
+  border-collapse: collapse;   /* garis tabel menyatu */
+  font-size: 0.9rem;
+}
+
+th, td {
+  text-align: left;
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--garis);
+}
+
+th {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--teks-redup);
+}
+
+/* Nominal hijau/merah sesuai jenis transaksi */
+.nilai-pemasukan  { color: var(--hijau);  font-weight: 600; }
+.nilai-pengeluaran { color: var(--merah); font-weight: 600; }
+
+/* Tombol hapus kecil di tiap baris */
+.btn-hapus {
+  background: transparent;
+  color: var(--merah);
+  padding: 4px 8px;
+  font-size: 0.8rem;
+}
+
+/* ---- Pesan kosong (belum ada transaksi) ---- */
+.kosong {
+  text-align: center;
+  color: var(--teks-redup);
+  padding: 20px 0;
+}
+
+/* ---- Footer ---- */
+.footer p {
+  font-size: 0.75rem;
+  color: var(--teks-redup);
+  text-align: center;
+}
+
+/* ---- Layar sempit (ponsel): kartu ringkasan jadi menyusul ke bawah ---- */
+@media (max-width: 480px) {
+  .summary {
+    grid-template-columns: 1fr;
+  }
+}
