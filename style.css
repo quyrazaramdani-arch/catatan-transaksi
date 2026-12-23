@@ -90,8 +90,9 @@ h2 {
   margin-bottom: 12px;
 }
 
-/* ---- Kartu bagian (form & daftar) ---- */
+/* ---- Kartu bagian (form, grafik & daftar) ---- */
 .form-section,
+.grafik-section,
 .daftar-section {
   background: var(--putih);
   border-radius: 12px;
@@ -140,11 +141,24 @@ button {
 
 button:hover { opacity: 0.9; }
 
+/* ---- Dua tombol di bawah form (simpan + batal saat edit) ---- */
+.tombol-form {
+  display: flex;
+  gap: 8px;
+}
+
 .btn-tambah {
-  width: 100%;
+  flex: 1;                 /* tombol simpan isi ruang yang tersisa */
   background: var(--warna-utama);
   color: var(--putih);
   padding: 12px;
+}
+
+/* Tombol batal: tampil polos, hanya muncul saat mode edit */
+.btn-batal {
+  background: transparent;
+  color: var(--teks-redup);
+  border: 1px solid var(--garis);
 }
 
 .btn-hapus-semua {
@@ -153,6 +167,50 @@ button:hover { opacity: 0.9; }
   background: transparent;
   color: var(--merah);
   border: 1px solid var(--merah);
+}
+
+/* Tombol ekspor CSV: tampil polos dengan garis ungu */
+.btn-ekspor {
+  width: 100%;
+  margin-bottom: 12px;
+  background: transparent;
+  color: var(--warna-utama);
+  border: 1px solid var(--warna-utama);
+}
+
+/* ---- Grafik pengeluaran per kategori ---- */
+/* Tiap kategori = satu baris: label di kiri, batang di tengah, nominal kanan */
+.grafik-baris {
+  display: grid;
+  grid-template-columns: 100px 1fr auto;  /* label | batang | nominal */
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 0.85rem;
+}
+
+.grafik-label {
+  overflow: hidden;             /* kategori panjang dipotong rapi */
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.grafik-track {
+  background: var(--latar);     /* jalur batang berwarna latar halaman */
+  border-radius: 999px;
+  height: 12px;
+  overflow: hidden;
+}
+
+.grafik-bar {
+  height: 100%;
+  background: var(--warna-utama);
+  border-radius: 999px;
+}
+
+.grafik-nilai {
+  color: var(--teks-redup);
+  font-size: 0.75rem;
 }
 
 /* ---- Baris filter daftar ---- */
@@ -193,6 +251,19 @@ th {
 /* Nominal hijau/merah sesuai jenis transaksi */
 .nilai-pemasukan  { color: var(--hijau);  font-weight: 600; }
 .nilai-pengeluaran { color: var(--merah); font-weight: 600; }
+
+/* Kolom aksi: tombol Edit & Hapus berdampingan, jangan dibungkus baris */
+td.aksi {
+  white-space: nowrap;
+}
+
+/* Tombol edit kecil di tiap baris */
+.btn-edit {
+  background: transparent;
+  color: var(--warna-utama);
+  padding: 4px 8px;
+  font-size: 0.8rem;
+}
 
 /* Tombol hapus kecil di tiap baris */
 .btn-hapus {

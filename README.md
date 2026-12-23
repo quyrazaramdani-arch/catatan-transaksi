@@ -6,7 +6,11 @@ Aplikasi web sederhana untuk mencatat transaksi keuangan pribadi. Dibuat dengan 
 
 - **Tambah transaksi** — isi jenis (pemasukan/pengeluaran), nominal, kategori, tanggal, dan catatan opsional.
 - **Ringkasan otomatis** — kartu yang menampilkan total pemasukan, total pengeluaran, dan saldo.
-- **Riwayat transaksi** — tabel yang diurutkan dari tanggal terbaru, lengkap dengan tombol hapus per baris.
+- **Grafik pengeluaran per kategori** — batang sederhana berbasis CSS murni (tanpa library), diurutkan dari kategori yang paling banyak mengeluarkan uang.
+- **Riwayat transaksi** — tabel yang diurutkan dari tanggal terbaru, lengkap dengan tombol edit dan hapus per baris.
+- **Edit transaksi** — klik tombol **Edit** di riwayat untuk mengubah transaksi lama langsung lewat form.
+- **Ekspor CSV** — tombol untuk mengunduh semua transaksi sebagai file CSV, siap dibuka di Excel atau Google Sheets.
+- **Konfirmasi sebelum hapus** — menghapus satu transaksi maupun semua data selalu diminta konfirmasi dulu, jadi tidak ada data yang hilang karena salah klik.
 - **Filter sederhana** — cari berdasarkan kategori atau saring hanya pemasukan/pengeluaran.
 - **Data tersimpan lokal** — semua data disimpan di browser (localStorage), tidak dikirim ke mana pun.
 
@@ -67,9 +71,9 @@ Mau aplikasinya bisa diakses online? Pilih salah satu cara di bawah — semuanya
 
 | File         | Isi                                                          |
 | ------------ | ------------------------------------------------------------ |
-| `index.html` | Struktur halaman: form, kartu ringkasan, dan tabel transaksi |
-| `style.css`  | Tampilan: warna, tata letak, kartu, tombol, tabel            |
-| `script.js`  | Logika: menyimpan data, menghitung ringkasan, filter, hapus  |
+| `index.html` | Struktur halaman: form, kartu ringkasan, grafik, dan tabel transaksi |
+| `style.css`  | Tampilan: warna, tata letak, kartu, tombol, grafik, tabel    |
+| `script.js`  | Logika: menyimpan data, ringkasan, grafik kategori, edit, ekspor CSV, filter, hapus |
 | `README.md`  | Dokumen ini                                                  |
 
 ## 📚 Catatan untuk Pemula
