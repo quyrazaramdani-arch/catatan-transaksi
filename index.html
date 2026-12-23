@@ -35,9 +35,19 @@
       </div>
     </section>
 
-    <!-- ================= FORM TAMBAH TRANSAKSI ================= -->
+    <!-- ================= GRAFIK PENGELUARAN PER KATEGORI ================= -->
+    <!-- Grafik batang sederhana berbasis CSS (tanpa library eksternal).
+         Bagian ini disembunyikan kalau belum ada pengeluaran. -->
+    <section class="grafik-section" id="grafik-section" hidden>
+      <h2>📊 Pengeluaran per Kategori</h2>
+      <div id="grafik-kategori"></div>
+    </section>
+
+    <!-- ================= FORM TAMBAH / EDIT TRANSAKSI ================= -->
+    <!-- Form yang sama dipakai untuk menambah ATAU mengedit transaksi.
+         Mode-nya ditentukan oleh script.js (ada variabel idSedangEdit). -->
     <section class="form-section">
-      <h2>Tambah Transaksi</h2>
+      <h2 id="judul-form">Tambah Transaksi</h2>
 
       <form id="form-transaksi">
         <!-- Pilih jenis: pemasukan / pengeluaran -->
@@ -83,7 +93,11 @@
           <input type="text" id="catatan" placeholder="contoh: makan siang warteg">
         </div>
 
-        <button type="submit" class="btn-tambah">+ Simpan Transaksi</button>
+        <!-- Dua tombol: simpan, dan batal (batal hanya muncul saat mode edit) -->
+        <div class="tombol-form">
+          <button type="submit" class="btn-tambah" id="btn-submit">+ Simpan Transaksi</button>
+          <button type="button" class="btn-batal" id="btn-batal" hidden>Batal</button>
+        </div>
       </form>
     </section>
 
@@ -100,6 +114,9 @@
           <option value="pengeluaran">Hanya pengeluaran</option>
         </select>
       </div>
+
+      <!-- Tombol ekspor CSV: mengunduh semua transaksi sebagai file CSV -->
+      <button id="btn-ekspor" class="btn-ekspor">⬇️ Ekspor CSV</button>
 
       <!-- Tabel transaksi diisi otomatis oleh script.js -->
       <div id="daftar-transaksi"></div>
