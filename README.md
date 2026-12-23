@@ -1,5 +1,7 @@
 # 💰 Catatan Transaksi
 
+**🔗 Aplikasi sudah online!** Buka di: https://quyrazaramdani-arch.github.io/catatan-transaksi/
+
 Aplikasi web sederhana untuk mencatat transaksi keuangan pribadi. Dibuat dengan **HTML, CSS, dan JavaScript murni** — tanpa framework, tanpa proses build. Cocok untuk pemula yang ingin belajar cara kerja aplikasi web.
 
 ## ✨ Fitur
@@ -35,33 +37,32 @@ python3 -m http.server 8000
 
 Lalu buka `http://localhost:8000` di browser.
 
-## 🌐 Cara Deploy (Gratis)
+## 🌐 Deploy: GitHub Pages (sudah aktif, otomatis)
 
-Mau aplikasinya bisa diakses online? Pilih salah satu cara di bawah — semuanya gratis.
+Repo ini sudah ter-deploy ke **GitHub Pages** lewat workflow otomatis di [`.github/workflows/pages.yml`](.github/workflows/pages.yml). Situs live:
 
-### Opsi 1: GitHub Pages (direkomendasikan, langsung dari repo ini)
+```
+https://quyrazaramdani-arch.github.io/catatan-transaksi/
+```
 
-1. Buka repo ini di GitHub.
-2. Klik tab **Settings** di bagian atas repo.
-3. Di menu sidebar kiri, klik **Pages**.
-4. Pada bagian **Build and deployment**, di dropdown **Source** pilih **Deploy from a branch**.
-5. Di dropdown **Branch** pilih **main** dan **/ (root)**, lalu klik **Save**.
-6. Tunggu 1–2 menit, lalu muat ulang halaman **Pages**. Akan muncul tautan seperti:
-   ```
-   https://quyrazaramdani-arch.github.io/catatan-transaksi/
-   ```
-7. Buka tautan itu — aplikasi kamu sudah online! 🎉
+Cara kerjanya:
 
-> **Catatan:** setiap kali kamu update kode di branch `main`, GitHub Pages akan otomatis memperbarui situsnya.
+1. Setiap kali ada perubahan yang di-push ke branch `main`, workflow **Deploy ke GitHub Pages** jalan otomatis.
+2. Workflow meng-upload seluruh isi root repo sebagai artefak Pages, lalu mem-deploy-nya.
+3. 1–2 menit kemudian situs sudah diperbarui. Bisa dicek di tab **Actions** repo ini.
 
-### Opsi 2: Netlify Drop (paling cepat, drag & drop)
+Jadi kamu tidak perlu setup apa pun lagi — cukup push kode, situs otomatis ikut ter-update.
+
+Mau deploy ke layanan lain juga? Beberapa alternatif gratis:
+
+### Netlify Drop (paling cepat, drag & drop)
 
 1. Unduh repo ini sebagai ZIP (tombol **Code** → **Download ZIP**), lalu ekstrak.
 2. Buka [app.netlify.com/drop](https://app.netlify.com/drop).
 3. Seret folder hasil ekstrak ke halaman tersebut.
 4. Netlify langsung memberi alamat web gratis untuk aplikasimu.
 
-### Opsi 3: Vercel (cocok jika sudah terbiasa dengan GitHub)
+### Vercel (cocok jika sudah terbiasa dengan GitHub)
 
 1. Daftar atau masuk di [vercel.com](https://vercel.com) menggunakan akun GitHub.
 2. Klik **Add New → Project**, lalu pilih repo `catatan-transaksi`.
@@ -74,6 +75,7 @@ Mau aplikasinya bisa diakses online? Pilih salah satu cara di bawah — semuanya
 | `index.html` | Struktur halaman: form, kartu ringkasan, grafik, dan tabel transaksi |
 | `style.css`  | Tampilan: warna, tata letak, kartu, tombol, grafik, tabel    |
 | `script.js`  | Logika: menyimpan data, ringkasan, grafik kategori, edit, ekspor CSV, filter, hapus |
+| `.github/workflows/pages.yml` | Workflow GitHub Actions untuk deploy otomatis ke GitHub Pages |
 | `README.md`  | Dokumen ini                                                  |
 
 ## 📚 Catatan untuk Pemula
